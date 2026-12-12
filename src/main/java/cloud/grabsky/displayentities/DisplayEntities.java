@@ -62,7 +62,8 @@ import cloud.grabsky.displayentities.spec.ConfigurationHelper;
 import cloud.grabsky.displayentities.util.LombokExtensions;
 import cloud.grabsky.displayentities.util.MapFlattener;
 import com.google.gson.Gson;
-import dev.faststats.bukkit.BukkitContext;
+import dev.faststats.FastStatsContext;
+import dev.faststats.bukkit.FastStatsBukkit;
 import io.papermc.paper.plugin.loader.PluginClasspathBuilder;
 import io.papermc.paper.plugin.loader.library.impl.MavenLibraryResolver;
 import net.kyori.adventure.text.format.TextColor;
@@ -132,9 +133,7 @@ public final class DisplayEntities extends JavaPlugin {
 
     private @Nullable PacketEventsHook packetEventsHook;
 
-    private final BukkitContext fastStats = new BukkitContext.Factory(this, "d863b62225a2d9e30474d4edaae49b43")
-            .metrics(dev.faststats.Metrics.Factory::create)
-            .create();
+    private FastStatsContext fastStats;
 
     static {
         try {
@@ -188,6 +187,9 @@ public final class DisplayEntities extends JavaPlugin {
         this.getServer().getPluginManager().registerEvents(MannequinListener.INSTANCE, this);
         this.getServer().getPluginManager().registerEvents(ClickCommandListener.INSTANCE, this);
         // Setting up FastStats...
+        this.fastStats = FastStatsBukkit.builder(this).token("d863b62225a2d9e30474d4edaae49b43")
+                .metrics(dev.faststats.Metrics.Factory::create)
+                .build();
         this.fastStats.ready();
     }
 

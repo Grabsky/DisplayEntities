@@ -8,7 +8,7 @@ plugins {
     id("com.gradleup.shadow") version "9.6.1"
 }
 
-final String VERSION = "1.8.2"
+final String VERSION = "1.8.3"
 final String RUN_NUMBER = System.getenv("GITHUB_RUN_NUMBER") ?: "DEV"
 
 group = "cloud.grabsky"
@@ -33,22 +33,22 @@ repositories {
 // Shading Maven Central dependencies is not needed.
 // Only if the repository becomes unreliable in the future.
 dependencies {
-    // Lombok
+    // https://github.com/projectlombok/lombok
     compileOnly("org.projectlombok:lombok:1.18.48")
     annotationProcessor("org.projectlombok:lombok:1.18.48")
-    // Paper API
+    // https://github.com/PaperMC/Paper
     compileOnly("io.papermc.paper:paper-api:1.21.10-R0.1-SNAPSHOT")
     // https://github.com/Revxrsal/Lamp
-    paperLibrary("io.github.revxrsal:lamp.common:4.0.0-rc.18")
-    paperLibrary("io.github.revxrsal:lamp.bukkit:4.0.0-rc.18")
+    paperLibrary("io.github.revxrsal:lamp.common:4.0.1")
+    paperLibrary("io.github.revxrsal:lamp.bukkit:4.0.1")
     // https://github.com/Revxrsal/Spec
     paperLibrary("io.github.revxrsal:spec:1.5")
     // https://github.com/faststats-dev/dev-kits
-    shadowImplementation("dev.faststats.metrics:bukkit:0.30.1")
+    shadowImplementation("dev.faststats.metrics:bukkit:0.33.0")
     // https://github.com/PlaceholderAPI/PlaceholderAPI
     compileOnly("me.clip:placeholderapi:2.12.3")
     // https://github.com/retrooper/packetevents
-    compileOnly("com.github.retrooper:packetevents-spigot:2.14.0")
+    compileOnly("com.github.retrooper:packetevents-spigot:2.15.0")
 }
 
 // Registering runFolia task so that Folia compatibility can be tested more easily.
@@ -57,21 +57,28 @@ runPaper.folia.registerTask()
 tasks {
     runServer {
         dependsOn(jar)
-        minecraftVersion("26.3")
+        minecraftVersion("26.4")
         downloadPlugins {
-            modrinth("axiom-paper-plugin", "6.0.1+26.3")
-            modrinth("luckperms", "v5.5.53-bukkit")
+            // https://modrinth.com/plugin/axiom-paper-plugin
+            // modrinth("axiom-paper-plugin", "6.0.1+26.3")
+            // https://modrinth.com/plugin/luckperms
+            modrinth("luckperms", "v5.5.95-bukkit")
+            // https://modrinth.com/plugin/placeholderapi
             modrinth("placeholderapi", "2.12.3")
-            modrinth("packetevents", "2.14.0+spigot")
+            // https://modrinth.com/plugin/packetevents
+            modrinth("packetevents", "2.15.0+spigot")
         }
     }
     runFolia {
         dependsOn(jar)
-        minecraftVersion("26.2")
+        minecraftVersion("26.3")
         downloadPlugins {
-            modrinth("luckperms", "v5.5.53-bukkit")
+            // https://modrinth.com/plugin/luckperms
+            modrinth("luckperms", "v5.5.95-bukkit")
+            // https://modrinth.com/plugin/placeholderapi
             modrinth("placeholderapi", "2.12.3")
-            modrinth("packetevents", "2.14.0+spigot")
+            // https://modrinth.com/plugin/packetevents
+            modrinth("packetevents", "2.15.0+spigot")
         }
     }
     compileJava {
